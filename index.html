@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>31 Agustus 2026</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#f0fdf4,#bbf7d0,#86efac,#4ade80);
+  font-family:Arial,sans-serif;
+  color:#14532d;
+  text-align:center;
+  padding:20px;
+}
+
+.card{
+  background:rgba(255,255,255,.65);
+  padding:32px 24px;
+  border-radius:28px;
+  width:100%;
+  max-width:520px;
+  box-shadow:0 15px 35px rgba(0,0,0,.18);
+}
+
+.page{display:none}
+.active{display:block}
+
+h1{
+  font-size:36px;
+  margin-bottom:18px;
+}
+
+p{
+  font-size:22px;
+  line-height:1.7;
+}
+
+#countdown{
+  font-size:34px;
+  font-weight:bold;
+  line-height:1.6;
+  margin:25px 0;
+}
+
+button{
+  margin-top:22px;
+  padding:16px 26px;
+  border:none;
+  border-radius:25px;
+  background:#22c55e;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#16a34a;
+}
+
+.small{
+  font-size:18px;
+  opacity:.85;
+}
+
+@media(max-width:480px){
+  h1{font-size:32px}
+  p{font-size:21px}
+  #countdown{font-size:31px}
+  button{font-size:20px;width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="page active" id="page1">
+    <h1>31 Agustus 2026</h1>
+    <p>Ada satu tanggal yang pelan-pelan makin dekat.</p>
+    <div id="countdown"></div>
+    <button onclick="nextPage(2)">Kenapa tanggal ini penting?</button>
+  </div>
+
+  <div class="page" id="page2">
+    <h1>Hmm...</h1>
+    <p>Karena ada seseorang yang bakal bertambah usia di hari itu.</p>
+    <button onclick="nextPage(3)">Siapa?</button>
+  </div>
+
+  <div class="page" id="page3">
+    <h1>Searching...</h1>
+    <p>Looking through memories...</p>
+    <p class="small">Target found.</p>
+    <button onclick="nextPage(4)">Lihat hasil</button>
+  </div>
+
+  <div class="page" id="page4">
+    <h1>Target Found</h1>
+    <p><b>Name:</b><br>Zi'iz</p>
+    <p><b>Status:</b><br>Waiting for Birthday</p>
+    <p><b>Rarity:</b><br>One of One</p>
+    <button onclick="nextPage(5)">View Birthday Wish</button>
+  </div>
+
+  <div class="page" id="page5">
+    <h1>Birthday Wish</h1>
+    <p>Sebenernya ucapan ulang tahunnya belum ada.</p>
+    <p>Masih terlalu cepat.</p>
+    <p>Jadi untuk sekarang, aku cuma berharap hari-hari sebelum tanggal itu juga berjalan baik.</p>
+    <button onclick="nextPage(6)">Final Message</button>
+  </div>
+
+  <div class="page" id="page6">
+    <h1>Final Message</h1>
+    <p>Karena jujur aja...</p>
+    <p>Yang bikin tanggal itu spesial bukan tanggalnya.</p>
+    <p><b>Tapi orang yang ulang tahun di tanggal itu.</b></p>
+  </div>
+
+</div>
+
+<script>
+function nextPage(num){
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+  document.getElementById("page"+num).classList.add("active");
+}
+
+const targetDate = new Date("August 31, 2026 00:00:00").getTime();
+
+setInterval(function(){
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+
+  const days = Math.floor(distance / (1000*60*60*24));
+  const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+  const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+  const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+  if(distance <= 0){
+    document.getElementById("countdown").innerHTML = "Hari ini tanggalnya.";
+    return;
+  }
+
+  document.getElementById("countdown").innerHTML =
+  days + " Hari<br>" +
+  hours + " Jam<br>" +
+  minutes + " Menit<br>" +
+  seconds + " Detik";
+},1000);
+</script>
+
+</body>
+</html>
